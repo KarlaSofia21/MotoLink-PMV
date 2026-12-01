@@ -2,7 +2,7 @@
 
 **Versión:** v1.0 · 2026-11-28
 **Bina 11 · Grupo 10° B · Integradora, UTHH**
-**URL publicada:** https://USUARIO.github.io/motolink-pmv/ (sustituir por la real)
+**URL publicada:** https://karlasofia21.github.io/MotoLink-PMV/
 
 ## Qué prueba
 
