@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoLink · Panel de la base (PMV concierge)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">M</span>
+    <div>
+      <h1>MotoLink · Panel de la base</h1>
+      <p class="muted">PMV concierge · <span id="version"></span> · Bina 11, Grupo 10° B, UTHH</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="modo" class="pill"></span>
+  </div>
+</header>
+
+<div id="aviso-demo" class="banner hidden">
+  Estás viendo <strong>DATOS FICTICIOS DE DEMOSTRACIÓN</strong>. No corresponden a pedidos reales.
+</div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="nuevo" role="tab">1 · Nuevo pedido</button>
+  <button class="tab" data-tab="pedidos" role="tab">2 · Pedidos y pago</button>
+  <button class="tab" data-tab="metricas" role="tab">3 · Métricas</button>
+  <button class="tab" data-tab="ajustes" role="tab">Ajustes y datos</button>
+</nav>
+
+<main>
+  <!-- 1. NUEVO PEDIDO -->
+  <section id="tab-nuevo" class="panel active">
+    <h2>Registrar un pedido al recibirlo</h2>
+    <p class="muted">La elegibilidad se decide aquí, antes de saber si el cliente paga. No escribas nombres, teléfonos ni direcciones.</p>
+    <form id="form-nuevo" novalidate>
+      <div class="grid">
+        <label>Comercio (tipo, sin nombre del cliente)
+          <input id="f-comercio" type="text" maxlength="40" placeholder="Ej. puesto de tacos del mercado">
+        </label>
+        <label>Monto del pedido (MXN, sin envío)
+          <input id="f-monto" type="number" min="1" step="1" placeholder="Ej. 150">
+        </label>
+      </div>
+      <fieldset>
+        <legend>¿El comercio solo acepta efectivo?</legend>
+        <label class="radio"><input type="radio" name="f-efectivo" value="si"> Sí</label>
+        <label class="radio"><input type="radio" name="f-efectivo" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>¿Se conoce el monto antes de comprar?</legend>
+        <label class="radio"><input type="radio" name="f-conocido" value="si"> Sí</label>
+        <label class="radio"><input type="radio" name="f-conocido" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>Relación con el cliente (según la base)</legend>
+        <label class="radio"><input type="radio" name="f-relacion" value="frecuente"> Frecuente</label>
+        <label class="radio"><input type="radio" name="f-relacion" value="ocasional"> Ocasional o nuevo</label>
+      </fieldset>
+      <p id="elegibilidad" class="hint"></p>
+      <p id="error-nuevo" class="error" role="alert"></p>
+      <button type="submit" class="btn primary">Registrar pedido</button>
+    </form>
+  </section>
+
+  <!-- 2. PEDIDOS Y PAGO -->
+  <section id="tab-pedidos" class="panel">
+    <h2>Pedidos del día y su pago</h2>
+    <p class="muted">Solo se marca “pagado” cuando el dinero se ve en la cuenta de la base. El comprobante por sí solo no basta.</p>
+    <div class="filtros">
+      <label><input type="checkbox" id="solo-abiertos" checked> Mostrar solo pedidos abiertos</label>
+    </div>
+    <div id="lista-pedidos"></div>
+  </section>
+
+  <!-- 3. MÉTRICAS -->
+  <section id="tab-metricas" class="panel">
+    <h2>Métricas de la prueba</h2>
+    <p class="muted">Fórmulas fijadas antes de la prueba. El denominador son todos los pedidos elegibles, se haya ofrecido o no el pago.</p>
+    <div id="kpis" class="kpis"></div>
+    <div id="decision" class="decision"></div>
+    <h3>Desgloses</h3>
+    <div id="desgloses"></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section id="tab-ajustes" class="panel">
+    <h2>Ajustes de la base</h2>
+    <form id="form-ajustes">
+      <div class="grid">
+        <label>Nombre de la base
+          <input id="a-base" type="text" maxlength="40">
+        </label>
+        <label>Cuenta donde se transfiere (nombre visible, sin número completo)
+          <input id="a-cuenta" type="text" maxlength="60" placeholder="Ej. Mandados Centro, cuenta terminación 1234">
+        </label>
+      </div>
+      <button type="submit" class="btn">Guardar ajustes</button>
+      <span id="ok-ajustes" class="ok"></span>
+    </form>
+
+    <h2>Datos</h2>
+    <p class="muted">Los registros se guardan solo en este navegador. Exporta el CSV al cerrar cada día y súbelo a la carpeta privada de la bina.</p>
+    <div class="row-actions">
+      <button id="btn-exportar" class="btn primary">Exportar bitácora (CSV)</button>
+      <label class="btn file">Importar CSV <input id="in-importar" type="file" accept=".csv,text/csv" hidden></label>
+      <button id="btn-demo" class="btn">Cargar datos de demostración</button>
+      <button id="btn-borrar" class="btn danger">Borrar todos los registros</button>
+    </div>
+    <p id="msg-datos" class="hint"></p>
+  </section>
+</main>
+
+<footer class="foot muted">
+  Servicio concierge: el software registra y calcula; la base verifica pagos en su banca y entrega el fondo de compras al repartidor.
+  La bina no recibe ni maneja dinero.
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
